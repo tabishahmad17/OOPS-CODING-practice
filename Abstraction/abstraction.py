@@ -150,3 +150,87 @@ class dog(Animal):
 d=dog()
 d.sound()
 
+"""
+QUESTION 6
+Create an abstract class Vehicle using ABC with an abstract method start().
+Add a constructor that accepts brand and store it using self.brand.
+
+Create a child class Car that inherits from Vehicle and implements start().
+The start() method should print "Car is starting".
+
+Create a Car object with the brand "Toyota".
+Print the brand and call start().
+"""
+from abc import ABC,abstractmethod
+class vehicle(ABC):
+    def __init__(self,brand):
+        self.brand = brand
+    @abstractmethod
+    def start(self):
+        pass
+
+class Car(vehicle):
+    def start(self):
+        print("Car is starting")
+
+
+c=Car("Toyota")
+
+print(c.brand)
+c.start()
+
+"""
+QUESTION 7
+Create an abstract class Shape using ABC with an abstract method area().
+Create a child class Rectangle that inherits from Shape.
+The Rectangle constructor should accept length and width and store them using self.
+Implement area() to return length * width.
+Create a Rectangle object with length 10 and width 5.
+Call area() and print the result.
+"""
+from abc import ABC,abstractmethod
+class shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+class Rectangle(shape):
+    def __init__(self,length,width):
+        self.length= length
+        self.width =width
+    def area(self):
+        return self.length * self.width 
+
+e= Rectangle(10,5)
+print(e.area())
+
+"""
+QUESTION 8
+Create an abstract class Employee using ABC with a constructor that accepts name and stores it using self.name.
+Create an abstract method work() using @abstractmethod.
+Create child classes Developer and Designer that inherit from Employee and implement work().
+Developer should print "Developer writes code".
+Designer should print "Designer creates designs".
+Create one object of each, print their names, and call work() for both.
+"""
+from abc import ABC,abstractmethod
+class employee(ABC):
+    def __init__(self,name):
+        self.name = name 
+        @abstractmethod
+        def work(self):
+            pass 
+class developer(employee):
+    def work(self):
+        print("Developer writes code")
+
+class designer(employee):
+    def work(self):
+        print("Designer creates designs")
+
+
+d=developer("tabish")
+print(d.name)
+d.work()
+d=designer("vishal")
+print(d.name)
+d.work()
