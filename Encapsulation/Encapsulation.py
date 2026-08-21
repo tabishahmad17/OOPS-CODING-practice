@@ -139,8 +139,18 @@ per.setage(45)  # Change the private age using setter method
 
 print(per.getage())  # Access updated private age using getter method
 
-#QUESTION 4
-# Create a Student class with private __marks, getter getmarks(), setter setmarks(), and change marks from 80 to 90.
+# QUESTION 4
+#
+# Create a Student class with private __marks.
+# Create:
+# 1. A getter getmarks() to read the marks.
+# 2. A setter setmarks() to change the marks.
+#
+# Change the marks from 80 to 90 using the setter.
+#
+# Example:
+# Initial marks → 80
+# setmarks(90) → marks changed to 90
 class Student :
     def __init__(self,marks):
         self.__marks = marks # Private attribute to store marks
@@ -156,8 +166,11 @@ print(mar.getmarks()) # Access private marks using getter method
 mar.setmarks(90) # Change the private marks using setter method
 print(mar.getmarks()) # Access updated private marks using getter method
 
-
-# Create a BankAccount class with private __balance and a deposit(amount) method that adds money to the balance.
+# Create a BankAccount class with private __balance.
+# Create a deposit(amount) method that adds money to the balance.
+#
+# Example:
+# deposit(500) → balance increases by 500
 class BankAccount:
     def __init__(self,balance):
         self.__balance = balance # Private attribute to store balance
@@ -175,8 +188,19 @@ print(amount.getbalance()) # Access updated private balance using getter method
 
 
 
-#question 6
-# Create a BankAccount class with private __balance. Create: deposit(amount), withdraw(amount), getbalance(). Withdrawal should happen only if the amount is less than or equal to the balance.
+# QUESTION 6
+#
+# Create a BankAccount class with private __balance.
+#
+# Create:
+# 1. deposit(amount)
+# 2. withdraw(amount)
+# 3. getbalance()
+#
+# Withdrawal should happen only if the amount is less than or equal to the balance.
+#
+# Hint:
+# In withdraw(), check whether the withdrawal amount is <= balance.
 class BankAccount :
     def __init__(self,balance):
         self.__balance = balance # Private attribute to store balance
@@ -203,8 +227,17 @@ print(ac.getbalance()) # Access private balance using getter method its say insu
 
 
 
-#QUESTION 7
-#Create a Student class with private __marks. Create a setter that only accepts marks between 0 and 100. Example: setmarks(85) → accepted, setmarks(150) → rejected.
+# QUESTION 7
+#
+# Create a Student class with private __marks.
+# Create a setter that only accepts marks between 0 and 100.
+#
+# Example:
+# setmarks(85) → accepted
+# setmarks(150) → rejected
+#
+# Hint:
+# Use a condition to check whether marks are between 0 and 100.
 
 class Student :
     def __init__(self,marks):
@@ -259,4 +292,7 @@ class person :
 per=person("tabish",23) # Create object and pass initial name and age
 print(per.getname()) # Access private name using getter method
 print(per.getage()) # Access private age using getter method
-per.setage(90) # Attempt to set age to -5 (rejected)
+per.setage(90) # Attempt to set age to 90 (accepted)
+print(per.getage()) # Access updated private age using getter method
+per.setage(-5) # Attempt to set age to -5 (rejected)
+
