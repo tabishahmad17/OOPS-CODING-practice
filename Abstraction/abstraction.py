@@ -135,3 +135,18 @@ Expected output:
 Dog barks
 Some animal sound
 """
+
+from abc import ABC,abstractmethod
+class Animal(ABC):
+    @abstractmethod
+    def sound (self):
+        print("some animal can sound")
+
+class dog(Animal):
+    def sound(self):
+        print("dog barks")
+        super().sound()  # Call the parent class's sound() method
+
+d=dog()
+d.sound()
+
