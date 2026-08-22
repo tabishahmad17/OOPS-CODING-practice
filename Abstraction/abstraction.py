@@ -234,3 +234,56 @@ d.work()
 d=designer("vishal")
 print(d.name)
 d.work()
+
+"""
+QUESTION 1
+Create a system where every employee must have a work() behavior.
+Create Developer and Designer employees with their own work behavior.
+Create objects of both and test their work().
+"""
+from abc import ABC,abstracmethod 
+
+@abstractmethod
+class employee(ABC):
+    def work(self):
+        pass
+
+
+class developer(employee):
+    def work(self):
+        print("Developer writes code")
+
+class designer(employee):
+    def work(self):
+        print("Designer creates designs")
+
+d=developer()
+d.work()    
+d=designer()
+d.work()
+
+"""
+QUESTION 2
+Create a payment system with an abstract pay() behavior.
+Create CreditCard and UPI payment types that implement pay() differently.
+Create objects of both and test their pay() methods.
+"""
+
+from abc import ABC ,abstractmethod
+@abstractmethod 
+class system(ABC):
+    def pay(self):
+        pass
+
+class Creditcard(system):
+    def pay(self):
+        print("paying with credit card")
+
+class UPI(system):
+    def pay(self):
+        print("paying with UPI")
+
+c=Creditcard()
+c.pay()
+u=UPI()
+u.pay()
